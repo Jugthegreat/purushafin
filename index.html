@@ -215,6 +215,8 @@
     .form-group textarea{resize:vertical;min-height:90px}
     .form-submit{width:100%;background:var(--navy);color:white;padding:14px;border:none;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:5px;transition:.25s}
     .form-submit:hover{background:var(--blue)}
+    .form-submit:disabled{opacity:.85;cursor:default}
+    .hp{display:none!important}
     .form-note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:11px}
 
     /* FOOTER */
@@ -573,17 +575,20 @@
     <div class="contact-form-card reveal reveal-delay-2">
       <div class="form-title">Book a Free Consultation</div>
       <div class="form-sub">Fill in your details and we'll reach out within 24 hours.</div>
-      <form onsubmit="handleSubmit(event)">
+      <form id="consultForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" name="access_key" value="12cb43f1-7740-428e-8d55-e8dc97276e4e"/>
+        <input type="hidden" name="from_name" value="Purusha Finserve Website"/>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
         <div class="form-row">
-          <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul" required/></div>
-          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Shah" required/></div>
+          <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="Rahul" required/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" name="last_name" placeholder="Shah" required/></div>
         </div>
-        <div class="form-group"><label>Email Address</label><input type="email" placeholder="rahul@example.com" required/></div>
-        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98XXX XXXXX"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="rahul@example.com" required/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="+91 98XXX XXXXX"/></div>
         <div class="form-group"><label>I'm Interested In</label>
-          <select><option value="">Select a service</option><option>Financial Planning</option><option>Wealth Management</option><option>Investment Advisory</option><option>Portfolio Management</option><option>General Enquiry</option></select>
+          <select name="service"><option value="">Select a service</option><option>Financial Planning</option><option>Wealth Management</option><option>Investment Advisory</option><option>Portfolio Management</option><option>General Enquiry</option></select>
         </div>
-        <div class="form-group"><label>Message (Optional)</label><textarea placeholder="Tell us about your financial goals…"></textarea></div>
+        <div class="form-group"><label>Message (Optional)</label><textarea name="message" placeholder="Tell us about your financial goals…"></textarea></div>
         <button type="submit" class="form-submit" id="submitBtn">Request Consultation</button>
         <div class="form-note" id="formMsg"></div>
       </form>
@@ -778,11 +783,24 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // Form
-function handleSubmit(e){
+async function handleSubmit(e){
   e.preventDefault();
-  const btn=document.getElementById('submitBtn'), msg=document.getElementById('formMsg');
-  btn.textContent='Sending…'; btn.disabled=true;
-  setTimeout(()=>{btn.textContent='✓ Request Sent!';btn.style.background='#2d8a4e';msg.textContent='Thank you! Pooja will reach out within 24 hours.';msg.style.color='#2d8a4e';},1200);
+  const form=e.target, btn=document.getElementById('submitBtn'), msg=document.getElementById('formMsg');
+  const data=Object.fromEntries(new FormData(form).entries());
+  data.name=(data.first_name+' '+data.last_name).trim();
+  data.subject='New consultation request – '+data.name;
+  btn.textContent='Sending…'; btn.disabled=true; msg.textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!r.ok||!j.success) throw new Error(j.message||'Failed');
+    form.reset();
+    btn.textContent='✓ Request Sent!';btn.style.background='#2d8a4e';
+    msg.textContent='Thank you! Pooja will reach out within 24 hours.';msg.style.color='#2d8a4e';
+  }catch(err){
+    btn.textContent='Request Consultation';btn.disabled=false;btn.style.background='';
+    msg.innerHTML='Sorry, your request could not be sent. Please call or WhatsApp us at <a href="https://wa.me/916359043438" target="_blank" rel="noopener">+91 63590 43438</a>.';msg.style.color='#b91c1c';
+  }
 }
 
 // Init
