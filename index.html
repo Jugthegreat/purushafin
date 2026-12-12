@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Purusha Finserve – Expert Financial Planning & Wealth Management in Ahmedabad. CFP-led advisory for your financial future."/>
   <title>Purusha Finserve | Wealth Management & Financial Planning</title>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -31,7 +33,11 @@
     /* NAV */
     nav{position:fixed;top:32px;left:0;right:0;z-index:100;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:.4s}
     nav.scrolled{background:rgba(10,22,40,.97);padding:13px 5%;box-shadow:0 4px 30px rgba(0,0,0,.3);top:0}
-    .nav-logo img{height:42px;filter:brightness(0) invert(1)}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .nav-logo img{height:44px;width:auto;display:block}
+    .nav-logo-text{display:flex;flex-direction:column;line-height:1.15;color:white}
+    .nav-logo-text b{font-size:15px;font-weight:600;letter-spacing:.12em}
+    .nav-logo-text small{font-size:9.5px;font-weight:400;letter-spacing:.24em;color:rgba(255,255,255,.6)}
     .nav-links{display:flex;gap:32px;list-style:none}
     .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;letter-spacing:.04em;transition:.2s}
     .nav-links a:hover{color:var(--gold-light)}
@@ -208,7 +214,7 @@
     /* FOOTER */
     footer{background:var(--navy);padding:52px 5% 26px}
     .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
-    .footer-brand img{height:36px;filter:brightness(0) invert(1);margin-bottom:16px}
+    .footer-brand img{height:110px;width:auto;display:block;margin-bottom:18px}
     .footer-brand p{font-size:14px;color:rgba(255,255,255,.36);line-height:1.7;max-width:280px}
     .footer-col h4{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px}
     .footer-col ul{list-style:none}
@@ -289,7 +295,7 @@
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#" class="nav-logo"><img src="logo.png" alt="Purusha Finserve"/></a>
+  <a href="#" class="nav-logo"><img src="logo-mark-white.png" alt="Purusha Finserve logo"/><span class="nav-logo-text"><b>PURUSHA FINSERVE</b><small>PRIVATE LIMITED</small></span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li><li><a href="#services">Services</a></li>
     <li><a href="#market">Markets</a></li><li><a href="#why">Why Us</a></li>
@@ -573,7 +579,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <div class="footer-brand"><img src="logo.png" alt="Purusha Finserve"/><p>Wealth Creation Through Strategic Planning. Your trusted CFP-led wealth management partner in Ahmedabad, Gujarat.</p></div>
+    <div class="footer-brand"><img src="logo-full-white.png" alt="Purusha Finserve Private Limited"/><p>Wealth Creation Through Strategic Planning. Your trusted CFP-led wealth management partner in Ahmedabad, Gujarat.</p></div>
     <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">Financial Planning</a></li><li><a href="#services">Wealth Management</a></li><li><a href="#services">Investment Advisory</a></li><li><a href="#services">Portfolio Management</a></li></ul></div>
     <div class="footer-col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#market">Live Markets</a></li><li><a href="#why">Why Us</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
